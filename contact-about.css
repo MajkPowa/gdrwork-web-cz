@@ -1,0 +1,204 @@
+.gdr-company {
+  --gdr-company-ink: #2d2727;
+  --gdr-company-paper: #fff;
+  --gdr-company-rule: #d7bebe;
+  --gdr-company-pad: 50px;
+  color: var(--gdr-company-ink);
+  background: var(--gdr-company-paper);
+  font-family: "Wix Madefor Text", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.gdr-company *, .gdr-company *::before, .gdr-company *::after { box-sizing: border-box; }
+.gdr-company p, .gdr-company h1, .gdr-company h2, .gdr-company h3,
+.gdr-company figure, .gdr-company blockquote, .gdr-company dd { margin: 0; }
+.gdr-company .gdr-company-label {
+  margin-bottom: 14px;
+  font-size: clamp(14px, 1.094vw, 18px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .05em;
+}
+.gdr-company .gdr-company-title {
+  margin: 0 0 20px;
+  font-size: clamp(40px, 4.167vw, 60px);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+.gdr-company a { color: inherit; }
+.gdr-company a:focus-visible, .gdr-company button:focus-visible,
+.gdr-company :is(input, textarea):focus-visible {
+  outline: 3px solid #ae4100;
+  outline-offset: 3px;
+}
+.gdr-company img { display: block; width: 100%; }
+.gdr-about-layout, .gdr-mission, .gdr-quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.gdr-about-layout {
+  grid-template-columns: minmax(0, 1.194fr) minmax(0, .806fr);
+  grid-template-areas: "title story" "photo story";
+  grid-template-rows: minmax(405px, max-content) minmax(1514px, auto);
+  gap: 1px;
+  background: var(--gdr-company-rule);
+}
+.gdr-about-layout > * { background: white; }
+.gdr-about-heading { grid-area: title; padding: 90px var(--gdr-company-pad) 50px; }
+.gdr-about .gdr-about-heading h1 { width: 62.455%; margin: 0; font-size: clamp(41px, 3.555vw, 59px); }
+.gdr-about-copy { grid-area: story; padding: 90px var(--gdr-company-pad) 50px; }
+.gdr-about-body { width: 92.272%; }
+.gdr-about-body > p + p { margin-top: 1.8em; }
+.gdr-about-photo { grid-area: photo; position: relative; }
+.gdr-about-photo .gdr-about-image {
+  position: absolute;
+  inset: var(--gdr-company-pad);
+  width: calc(100% - 2 * var(--gdr-company-pad));
+  height: calc(100% - 2 * var(--gdr-company-pad));
+}
+.gdr-company .gdr-mission-copy > ul + p { margin-top: 16px; }
+.gdr-company :is(.gdr-about-copy, .gdr-mission-copy) :is(h2:not(.gdr-company-title), h3) {
+  margin: 55px 0 14px;
+  font-size: clamp(14px, 1.094vw, 18px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .05em;
+}
+.gdr-company .gdr-about-copy h2:first-of-type { margin-top: 120px; }
+.gdr-company :is(.gdr-about-copy, .gdr-mission-copy) ul {
+  margin: 0;
+  padding-left: 1.8em;
+}
+.gdr-about-image, .gdr-mission-image, .gdr-quote-image {
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.gdr-reviews {
+  border: var(--gdr-company-pad) solid #fff;
+  padding: clamp(65px, 8.3vw, 120px) 2vw 65px;
+  color: #fff;
+  background: var(--gdr-company-ink);
+  text-align: center;
+}
+.gdr-reviews .gdr-company-label, .gdr-mission .gdr-company-label,
+.gdr-cooperate .gdr-company-label, .gdr-quote-copy .gdr-company-label { text-transform: uppercase; }
+.gdr-reviews .gdr-company-title, .gdr-direct .gdr-company-title { font-size: clamp(22px, 2.19vw, 36px); }
+.gdr-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 4vw, 72px);
+  margin-top: 80px;
+}
+.gdr-reviews-grid figure { display: flex; flex-direction: column; align-items: center; padding: 0 13px; }
+.gdr-reviews-grid figure::before { content: "☆☆☆☆☆" / ""; color: #fff; font-size: 22px; line-height: 1; margin-bottom: 22px; }
+.gdr-reviews-grid figcaption { margin-top: auto; padding-top: 20px; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.gdr-mission-copy { padding: var(--gdr-company-pad); }
+.gdr-mission .gdr-mission-image { width: calc(100% - 2 * var(--gdr-company-pad)); height: calc(100% - 2 * var(--gdr-company-pad)); margin: var(--gdr-company-pad); }
+.gdr-quote-layout { min-height: min(72.15vw, 1040px); }
+.gdr-quote-copy { padding: 90px var(--gdr-company-pad) 50px; }
+.gdr-quote-copy .gdr-company-title { width: 93.704%; }
+.gdr-quote-photo { position: relative; }
+.gdr-quote-photo .gdr-quote-image { position: absolute; inset: var(--gdr-company-pad); width: calc(100% - 2 * var(--gdr-company-pad)); height: calc(100% - 2 * var(--gdr-company-pad)); }
+.gdr-enquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 104px 24px 0;
+  color: var(--gdr-company-ink);
+}
+.gdr-enquiry-form label { display: block; min-width: 0; font-size: 14px; font-weight: 400; line-height: 1.4; }
+.gdr-quote-copy .gdr-enquiry-form label:nth-child(-n+4) { margin-bottom: 54px; }
+.gdr-enquiry-form label > input, .gdr-enquiry-form label > textarea {
+  display: block;
+  width: calc(100% - 10px);
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 8px;
+  color: inherit;
+  border: 1px solid #6c6666;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+}
+.gdr-enquiry-form textarea { resize: vertical; }
+.gdr-field-wide { grid-column: 1 / -1; }
+.gdr-enquiry-form .gdr-form-note { max-width: 60ch; margin: 18px 0 14px; font-size: 14px; line-height: 1.55; }
+.gdr-enquiry-form button {
+  display: inline-flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: start;
+  gap: 24px;
+  min-height: 48px;
+  padding: 12px 21px;
+  border: 1px solid var(--gdr-company-ink);
+  border-radius: 30px;
+  color: #fff;
+  background: var(--gdr-company-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.gdr-enquiry-form button:hover { color: var(--gdr-company-ink); background: #fff; }
+.gdr-direct { border: var(--gdr-company-pad) solid #fff; padding: 65px 2vw 72px; color: #fff; background: var(--gdr-company-ink); text-align: center; }
+.gdr-direct-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 32px 0 0; }
+.gdr-direct-grid dt { margin-bottom: 15px; text-transform: uppercase; font-size: 15px; font-weight: 700; }
+.gdr-direct-grid dd { line-height: 1.6; overflow-wrap: anywhere; }
+.gdr-direct-grid address { font-style: normal; }
+.gdr-direct-grid a { text-decoration: underline; text-underline-offset: .15em; }
+.gdr-direct a:focus-visible { outline-color: #ff874e; }
+.gdr-cooperate { padding: clamp(55px, 6vw, 100px) var(--gdr-company-pad); }
+.gdr-cooperate .gdr-company-title { text-transform: uppercase; }
+.gdr-cooperate .gdr-enquiry-form { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 90px; }
+.gdr-cooperate .gdr-enquiry-form label { grid-column: auto; }
+.gdr-cooperate .gdr-enquiry-form textarea { height: 42px; }
+@media (max-width: 1000px) {
+  .gdr-company { --gdr-company-pad: 30px; }
+  .gdr-about-layout, .gdr-mission, .gdr-quote-layout { grid-template-columns: minmax(0, 1fr); }
+  .gdr-about-layout { grid-template-areas: "title" "story" "photo"; grid-template-rows: auto auto minmax(500px, auto); gap: 0; }
+  .gdr-about-heading, .gdr-about-copy, .gdr-quote-copy { padding-top: 60px; padding-bottom: 60px; }
+  .gdr-about-body { width: 80%; }
+  .gdr-quote-photo { min-height: 62vw; }
+  .gdr-company .gdr-mission .gdr-mission-image { height: auto; }
+  .gdr-quote-copy .gdr-company-title { font-size: 41px; }
+  .gdr-reviews-grid { grid-template-columns: minmax(0, 1fr); }
+  .gdr-direct-grid { grid-template-columns: 1fr; }
+  .gdr-cooperate .gdr-enquiry-form { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 18px; }
+}
+@media (max-width: 750px) {
+  .gdr-company { --gdr-company-pad: 20px; }
+  .gdr-company .gdr-company-label { font-size: 14px; margin-bottom: 10px; }
+  .gdr-company .gdr-company-title { font-size: 26px; line-height: 1.5; }
+  .gdr-about-heading, .gdr-about-copy { padding-top: 40px; padding-bottom: 40px; }
+  .gdr-about-copy { padding-bottom: 52px; }
+  .gdr-about-heading, .gdr-quote-copy { padding-top: 40px; }
+  .gdr-about .gdr-about-heading h1 { width: 89.063%; font-size: 26px; }
+  .gdr-about-body { width: 100%; }
+  .gdr-company .gdr-about-copy h2:first-of-type { margin-top: 55px; }
+  .gdr-quote-copy { min-height: 1094px; padding-bottom: 24px; }
+  .gdr-quote-copy .gdr-company-label { min-height: 39px; }
+  .gdr-quote-copy .gdr-enquiry-form { margin-top: 64px; }
+  .gdr-quote-photo { min-height: clamp(320px, 123.33vw, 620px); }
+  .gdr-direct { padding: 48px 20px; text-align: left; }
+  .gdr-direct-grid { gap: 36px; }
+  .gdr-cooperate { padding: 40px var(--gdr-company-pad); }
+  .gdr-cooperate .gdr-enquiry-form { margin-top: 48px; }
+  .gdr-reviews .gdr-company-title, .gdr-direct .gdr-company-title { font-size: 22px; }
+}
+@media (max-width: 375px) {
+  .gdr-enquiry-form, .gdr-cooperate .gdr-enquiry-form { margin-inline: 8px; }
+  .gdr-enquiry-form { column-gap: 12px; }
+  .gdr-enquiry-form label > input, .gdr-enquiry-form label > textarea { width: 100%; }
+}
+.gdr-enquiry-form .gdr-honeypot { display: none; }
+.gdr-enquiry-form .gdr-form-note:empty { display: none; }
+.gdr-enquiry-form button:disabled { opacity: .6; cursor: wait; }

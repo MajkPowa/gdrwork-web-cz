@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#302d2c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="commercial" viewBox="0 0 48 48"><path d="M4 45V3h30v42M34 14h10v31M2 45h44M10 10v5m7-5v5m7-5v5m-14 6v5m7-5v5m7-5v5m-10 19V33h8v12m17-25v5m0 6v5"/></symbol>
+  <symbol id="house" viewBox="0 0 48 48"><path d="m2 25 22-21 22 21M7 21v23h34V21M18 44V29h12v15"/></symbol>
+  <symbol id="measure" viewBox="0 0 48 48"><path d="M20 5a16.5 16.5 0 1 0 0 33h14l2-4V22A16.5 16.5 0 0 0 20 5ZM35 34h10v5"/><circle cx="19.5" cy="21.5" r="10.5"/></symbol>
+  <symbol id="helmet" viewBox="0 0 48 48"><path d="M4 32c0-10 6-20 15-22m10 0c9 2 15 11 15 22M2 32h44v5c-8 2-14 3-22 3S8 39 2 37zM19 18V7h10v11m-14 0v-7m18 7v-7"/></symbol>
+  <symbol id="crane" viewBox="0 0 48 48"><path d="M3 43h25M10 42V7h7v36m0-31h28v5H4v-5l9-10 30 10M13 18l-3 6 7 6-7 6 6 6m20-25v10m-3 0v3a3 3 0 0 0 6 0"/></symbol>
+  <symbol id="bridge" viewBox="0 0 48 48"><path d="M2 30h44M2 34h44M8 41V9h3v32m26 0V9h3v32M2 25l6-11m3 0c6 14 20 14 26 0m3 0 6 11M17 23v7m7-5v5m7-7v7"/></symbol>
+  <symbol id="paving" viewBox="0 0 48 48"><path d="m3 29 22-17 20 9-22 17-20-9Zm0 6 20 9 22-17M12 22l20 9m-8-19 20 9m-23-1 6-5m-3 12 7-5"/></symbol>
+  <symbol id="eco" viewBox="0 0 48 48"><path d="M6 38C2 20 17 10 41 6c1 24-10 39-29 34M6 44l27-27m-13 13v-9m4 6h9"/></symbol>
+</svg>
