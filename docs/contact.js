@@ -1,8 +1,10 @@
-for (const form of document.querySelectorAll("form[data-gdr-subject]")) {
+for (const form of document.querySelectorAll(".gdr-enquiry-form")) {
+  const returnUrl = form.elements.namedItem("_next");
+  if (location.protocol === "https:" || location.protocol === "http:") {
+    returnUrl.value = new URL(returnUrl.dataset.returnPath, document.baseURI).href;
+  }
   const button = form.querySelector('button[type="submit"]');
-  const status = form.querySelector("[data-form-status]");
-  let pending = false;
-
+  window.addEventListener("pageshow", () => { button.disabled = false; });
   form.addEventListener("invalid", (event) => {
     const field = event.target;
     if (field.validity.valueMissing) {
@@ -14,41 +16,15 @@ for (const form of document.querySelectorAll("form[data-gdr-subject]")) {
     }
   }, true);
   for (const eventName of ["input", "change"]) {
-    form.addEventListener(eventName, ({target}) => {
-      if (typeof target.setCustomValidity === "function") target.setCustomValidity("");
+    form.addEventListener(eventName, (event) => {
+      if (typeof event.target.setCustomValidity === "function") event.target.setCustomValidity("");
     });
   }
-  if (!window.fetch || !window.FormData || !window.AbortController) continue;
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (pending) return;
-    pending = true;
-    button.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    status.textContent = "Odesíláme zprávu…";
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 25000);
-    try {
-      const endpoint = new URL(form.action);
-      endpoint.pathname = "/ajax" + endpoint.pathname;
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {Accept: "application/json"},
-        body: new FormData(form),
-        signal: controller.signal
-      });
-      const result = await response.json();
-      if (!response.ok || String(result.success).toLowerCase() !== "true") throw new Error();
-      form.reset();
-      status.textContent = "Děkujeme. Vaše zpráva byla přijata ke zpracování.";
-    } catch {
-      status.textContent = "Odeslání se nepodařilo potvrdit. Vyplněné údaje jsme ponechali ve formuláři. Můžete nás kontaktovat na jednatel@gdrwork.cz.";
-    } finally {
-      clearTimeout(timeout);
-      pending = false;
-      button.disabled = false;
-      form.removeAttribute("aria-busy");
+  form.addEventListener("submit", (event) => {
+    if (button.disabled) {
+      event.preventDefault();
+      return;
     }
+    button.disabled = true;
   });
 }

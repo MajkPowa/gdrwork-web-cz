@@ -10,7 +10,7 @@ Po úpravě spusťte `python build.py`. Pro místní náhled spusťte `python -m
 
 ## Kontakt
 
-Oba formuláře odesílají zprávu přes FormSubmit na jednatel@gdrwork.cz. Podporují přímý HTML POST i odeslání na pozadí s českým potvrzením. Při prvním použití může FormSubmit vyžadovat od příjemce potvrzení aktivačního e-mailu.
+Oba formuláře odesílají zprávu přes FormSubmit na jednatel@gdrwork.cz. Používají přímý HTML POST a po úspěšném předání přesměrují na českou stránku s poděkováním. Fungují také se zakázaným JavaScriptem. Při prvním použití může FormSubmit vyžadovat od příjemce potvrzení aktivačního e-mailu.
 
 ## Původ vzhledu
 

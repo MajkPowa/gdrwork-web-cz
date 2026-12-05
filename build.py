@@ -14,10 +14,13 @@ PAGES = (
 )
 
 
+THANK_YOU = ("dekujeme", "Děkujeme", "fragments/thanks.html", "contact-about.css", "Kontakt na GDR WORK po odeslání poptávky stavebních prací nebo spolupráce.")
+
+
 def build():
     SITE.mkdir(exist_ok=True)
     layout = (ROOT / "layout.html").read_text(encoding="utf-8-sig")
-    for route, title, source, css, description in PAGES:
+    for route, title, source, css, description in (*PAGES, THANK_YOU):
         base = "../" if route else "./"
         nav = []
         for path, label, *_ in PAGES:
@@ -32,7 +35,7 @@ def build():
             "body_class": "inner-page" if route else "landing-page",
             "brand": '<strong>GDR</strong> work s. r.&nbsp;o.' if route else
                      '<img src="{{base}}assets/brand/gdr-work.png" width="286" height="134" alt="GDR WORK">',
-            "css": css, "base": base,
+            "css": css, "base": base, "public_url": "https://majkpowa.github.io/gdrwork-web-cz/",
         }
         for key, value in values.items():
             page = page.replace("{{" + key + "}}", value)
