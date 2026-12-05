@@ -59,6 +59,9 @@ a { color: inherit; }
 .footer-links a { display: block; padding-block: 12px; width: fit-content; text-decoration: none; }
 .footer-office address { max-width: 215px; font-style: normal; }
 .footer-contact { display: grid; margin-top: 118px; }
+.footer-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: 12px; margin-bottom: 12px; font-size: 15px; line-height: 1.5; }
+.footer-phones div { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
+.footer-phones a { white-space: nowrap; }
 .footer-contact a { width: fit-content; text-decoration: none; }
 .footer-contact a:hover { text-decoration: underline; }
 .footer-orders p { margin: 0 0 16px; max-width: 185px; }

@@ -150,7 +150,11 @@
 }
 .gdr-enquiry-form button:hover { color: var(--gdr-company-ink); background: #fff; }
 .gdr-direct { border: var(--gdr-company-pad) solid #fff; padding: 65px 2vw 72px; color: #fff; background: var(--gdr-company-ink); text-align: center; }
-.gdr-direct-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 32px 0 0; }
+.gdr-direct-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin: 32px 0 0; }
+.gdr-thanks-phones { display: flex; flex-wrap: wrap; gap: 16px 30px; margin: 20px 0; }
+.gdr-thanks-phones dt { font-weight: 700; }
+.gdr-thanks-phones dd { margin: 4px 0 0; }
+.gdr-direct-phone a { white-space: nowrap; }
 .gdr-direct-grid dt { margin-bottom: 15px; text-transform: uppercase; font-size: 15px; font-weight: 700; }
 .gdr-direct-grid dd { line-height: 1.6; overflow-wrap: anywhere; }
 .gdr-direct-grid address { font-style: normal; }
@@ -171,7 +175,8 @@
   .gdr-company .gdr-mission .gdr-mission-image { height: auto; }
   .gdr-quote-copy .gdr-company-title { font-size: 41px; }
   .gdr-reviews-grid { grid-template-columns: minmax(0, 1fr); }
-  .gdr-direct-grid { grid-template-columns: 1fr; }
+  .gdr-direct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gdr-direct-grid > :not(.gdr-direct-phone) { grid-column: 1/-1; }
   .gdr-cooperate .gdr-enquiry-form { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 18px; }
 }
 @media (max-width: 750px) {
