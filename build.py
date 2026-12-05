@@ -6,6 +6,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
+PUBLIC_DOMAIN = "gdrwork.cz"
 PAGES = (
     ("", "Domů", "home.html", "home.css", "GDR WORK s.r.o. – česká stavební firma. Revitalizace, rekonstrukce, pozemní stavby a vlastní řemeslné party."),
     ("services", "Služby", "fragments/services.html", "sections.css", "Stavební práce, izolace a oplechování potrubí. České a slovenské party pro jednotlivé etapy i celé stavby na generální dodávku."),
@@ -43,6 +44,7 @@ def featured_projects(photos, home):
 
 def build():
     SITE.mkdir(exist_ok=True)
+    public_url = f"https://{PUBLIC_DOMAIN}/"
     layout = (ROOT / "layout.html").read_text(encoding="utf-8-sig")
     photos = json.loads((ROOT / "fragments/realizace.json").read_text(encoding="utf-8"))
     for route, title, source, css, description in (*PAGES, THANK_YOU):
@@ -62,7 +64,8 @@ def build():
             "body_class": "inner-page" if route else "landing-page",
             "brand": '<strong>GDR</strong> work s. r.&nbsp;o.' if route else
                      '<img src="{{base}}assets/brand/gdr-work.png" width="286" height="134" alt="GDR WORK">',
-            "css": css, "base": base, "public_url": "https://majkpowa.github.io/gdrwork-web-cz/",
+            "css": css, "base": base, "public_url": public_url,
+            "canonical": public_url + (route + "/" if route else ""),
         }
         for key, value in values.items():
             page = page.replace("{{" + key + "}}", value)
@@ -75,6 +78,7 @@ def build():
         shutil.copyfile(ROOT / name, SITE / name)
     shutil.copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)
     (SITE / ".nojekyll").touch()
+    (SITE / "CNAME").write_text(PUBLIC_DOMAIN + "\n", encoding="ascii", newline="\n")
 
 
 if __name__ == "__main__":

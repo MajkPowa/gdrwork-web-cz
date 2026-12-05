@@ -8,6 +8,8 @@ Společná hlavička a zápatí jsou v `layout.html`. Domovská stránka je v `h
 
 Po úpravě spusťte `python build.py`. Pro místní náhled spusťte `python -m http.server 8080 --directory docs`. GitHub Pages publikuje složku `/docs` z větve `main`.
 
+Hodnota `PUBLIC_DOMAIN` v `build.py` určuje obsah `docs/CNAME`, kanonickou adresu každé stránky a návratovou adresu obou formulářů pro návštěvníky bez JavaScriptu. Při zapnutém JavaScriptu vede návrat na děkovací stránku stejného webu, ze kterého návštěvník formulář odeslal.
+
 ## Kontakt
 
 Oba formuláře odesílají zprávu přes FormSubmit na jednatel@gdrwork.cz. Používají přímý HTML POST a po úspěšném předání přesměrují na českou stránku s poděkováním. Fungují také se zakázaným JavaScriptem. Při prvním použití může FormSubmit vyžadovat od příjemce potvrzení aktivačního e-mailu.
