@@ -1,5 +1,6 @@
 """Vytvoří samostatné HTML stránky pro GitHub Pages ve složce docs."""
 from html import escape
+import json
 from pathlib import Path
 import shutil
 
@@ -17,9 +18,33 @@ PAGES = (
 THANK_YOU = ("dekujeme", "Děkujeme", "fragments/thanks.html", "contact-about.css", "Kontakt na GDR WORK po odeslání poptávky stavebních prací nebo spolupráce.")
 
 
+
+def featured_projects(photos, home):
+    cards = []
+    for photo in photos:
+        if home and not photo["homepage"]:
+            continue
+        slug = photo["id"]
+        media = "{{base}}assets/realizace/" + slug
+        title = escape(photo["title"])
+        alt = escape(photo["alt"], quote=True)
+        target = "{{base}}projects/#" + slug if home else media + ".webp"
+        element_id = "" if home else f' id="{slug}"'
+        cards.append(
+            f'<figure class="gdr-reference-photo"{element_id}><a href="{target}"'
+            + ('' if home else ' class="gdr-project-photo"')
+            + f'><img src="{media}-sm.webp" srcset="{media}-sm.webp 680w, {media}.webp {photo["width"]}w"'
+            + f' sizes="(max-width: 550px) 90vw, (max-width: 900px) 46vw, 32vw"'
+            + f' width="{photo["width"]}" height="{photo["height"]}" alt="{alt}" loading="lazy" decoding="async"></a>'
+            + f'<figcaption>{title}</figcaption></figure>'
+        )
+    return "\n".join(cards)
+
+
 def build():
     SITE.mkdir(exist_ok=True)
     layout = (ROOT / "layout.html").read_text(encoding="utf-8-sig")
+    photos = json.loads((ROOT / "fragments/realizace.json").read_text(encoding="utf-8"))
     for route, title, source, css, description in (*PAGES, THANK_YOU):
         base = "../" if route else "./"
         nav = []
@@ -27,6 +52,8 @@ def build():
             current = ' aria-current="page"' if path == route else ""
             nav.append(f'<a href="{base}{path + "/" if path else ""}"{current}>{label.upper()}</a>')
         content = (ROOT / source).read_text(encoding="utf-8-sig")
+        if route in ("", "projects"):
+            content = content.replace("{{featured_photos}}", featured_projects(photos, home=not route))
         if route == "get-a-quote":
             content += '\n<script defer src="{{base}}contact.js"></script>'
         page = layout.replace("{{main}}", content)

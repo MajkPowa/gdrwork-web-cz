@@ -1,0 +1,50 @@
+[
+  {
+    "id": "stropni-lamely",
+    "homepage": true,
+    "title": "Interiér se stropními lamelami",
+    "alt": "Řady zavěšených bílých stropních lamel ve světlé místnosti s vysokými okny.",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "id": "operna-zed",
+    "homepage": true,
+    "title": "Opěrná zeď pod tratí",
+    "alt": "Dlouhá gabionová zeď podél železničního náspu",
+    "width": 1024,
+    "height": 768
+  },
+  {
+    "id": "podlahove-topeni",
+    "homepage": false,
+    "title": "Pokládka podlahového topení",
+    "alt": "Rozvody podlahového topení na systémových deskách před zalitím podlahy",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "id": "terasa",
+    "homepage": true,
+    "title": "Vydlážděná terasa",
+    "alt": "Hotová terasa ze světlé dlažby u rodinného domu",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "id": "sdk-pricka",
+    "homepage": false,
+    "title": "Příčka s rozdělovačem",
+    "alt": "Sádrokartonová příčka s osazeným rozdělovačem a viditelnými spoji desek",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "id": "vykop",
+    "homepage": false,
+    "title": "Výkop podél nosných konstrukcí",
+    "alt": "Otevřený výkop vedený souběžně s řadou ocelových podpěr",
+    "width": 1171,
+    "height": 1033
+  }
+]

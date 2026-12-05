@@ -101,3 +101,17 @@ a { color: inherit; }
   .footer-end { min-height: 85px; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: .01ms !important; } }
+
+/* Photographs of completed work, shared by the homepage and Projects. */
+.gdr-featured-projects { padding: clamp(32px, 3.8vw, 70px) var(--gutter); border-block: 1px solid var(--line); }
+.gdr-featured-projects h2, .gdr-original-gallery-heading { margin: 0 0 24px; color: var(--ink); font-size: clamp(23px, 2.2vw, 35px); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+.gdr-original-gallery-heading { padding: clamp(32px, 3.8vw, 70px) var(--gutter) 0; }
+.gdr-reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 25px 16px; }
+.gdr-reference-teasers { margin-top: clamp(28px, 4vw, 64px); }
+.gdr-reference-photo { min-width: 0; margin: 0; scroll-margin-top: 110px; }
+.gdr-reference-photo a { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #e8e4e1; }
+.gdr-reference-photo a:focus-visible { outline: 3px solid #e34d06; outline-offset: 3px; }
+.gdr-reference-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gdr-reference-photo figcaption { margin-top: 9px; font-size: 15px; line-height: 1.45; font-weight: 600; }
+@media (min-width: 1100px) { .gdr-featured-projects .gdr-reference-grid { grid-template-columns: repeat(3,minmax(0, 1fr)); } }
+@media (max-width: 550px) { .gdr-reference-grid { grid-template-columns: 1fr; gap: 21px; } }

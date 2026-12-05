@@ -207,3 +207,12 @@
 .gdr-enquiry-form .gdr-honeypot { display: none; }
 .gdr-enquiry-form .gdr-form-note:empty { display: none; }
 .gdr-enquiry-form button:disabled { opacity: .6; cursor: wait; }
+
+.gdr-partners { border-top: 1px solid var(--line); padding: clamp(42px, 5vw, 82px) var(--gutter); }
+.gdr-partners h2 { margin: 0 0 16px; font-size: clamp(24px, 3vw, 42px); line-height: 1.15; letter-spacing: -.025em; }
+.gdr-partners p { margin: 0; max-width: 62ch; }
+.gdr-partner-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px clamp(28px,5vw,85px); margin-top: 32px; }
+.gdr-partner-groups h3 { margin: 0; font-size: 19px; line-height: 1.4; }
+@media (max-width: 700px) { .gdr-partner-groups { grid-template-columns: 1fr; } }
+.gdr-partners ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,170px),1fr)); gap: 20px; padding: 0; margin: 14px 0 0; list-style: none; }
+.gdr-partners li { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 600; }

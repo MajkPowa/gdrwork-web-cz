@@ -1,9 +1,9 @@
 (() => {
-  const gallery = document.querySelector(".gdr-project-gallery");
+  const galleries = document.querySelectorAll(".gdr-project-gallery, .gdr-featured-projects .gdr-reference-grid");
   const dialog = document.querySelector(".gdr-gallery-dialog");
-  if (!gallery || !dialog || typeof dialog.showModal !== "function") return;
+  if (!galleries.length || !dialog || typeof dialog.showModal !== "function") return;
 
-  const photos = Array.from(gallery.querySelectorAll(".gdr-project-photo"));
+  let photos = [];
   const image = dialog.querySelector("img");
   const position = dialog.querySelector(".gdr-gallery-position");
   const closeButton = dialog.querySelector(".gdr-gallery-close");
@@ -18,10 +18,11 @@
     position.textContent = `Fotografie ${selected + 1} z ${photos.length}`;
   }
 
-  gallery.addEventListener("click", (event) => {
+  for (const gallery of galleries) gallery.addEventListener("click", (event) => {
     const link = event.target.closest(".gdr-project-photo");
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
     event.preventDefault();
+    photos = Array.from(gallery.querySelectorAll(".gdr-project-photo"));
     opener = link;
     display(photos.indexOf(link));
     dialog.showModal();
